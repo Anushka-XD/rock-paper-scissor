@@ -22,6 +22,8 @@ char getuserchoice()
         cout << "enter 'p' for paper " << endl;
         cout << "enter 's' for scissors " << endl;
         cin >> playerchoice;
+        
+        playerchoice = tolower(playerchoice);
     } while (playerchoice != 'r' && playerchoice != 'p' && playerchoice != 's');
 
     return playerchoice;
@@ -57,7 +59,7 @@ void showchoice(char choice)
     switch (choice)
     {
     case 'r':
-        cout << "Stone\n"
+        cout << "Rock\n"
              << endl;
         break;
     case 'p':
@@ -72,53 +74,16 @@ void showchoice(char choice)
 }
 void choosewinner(char player, char computer)
 {
-    switch (player)
-    {
-    case 'r':
-        if (computer == 'r')
-        {
-            cout << " IT'S A TIE " << endl;
-        }
-        else if (computer == 'p')
-        {
-            cout << "COMPUTER WON" << endl;
-        }
-        if (computer == 's')
-        {
-            cout << "YOU WON" << endl;
-        }
-        break;
-
-    case 'p':
-        if (computer == 'r')
-        {
-            cout << "YOU WON " << endl;
-        }
-        else if (computer == 'p')
-        {
-            cout << "IT'S A TIE" << endl;
-        }
-        if (computer == 's')
-        {
-            cout << "COMPUTER WIN" << endl;
-        }
-        break;
-
-    case 's':
-        if (computer == 'r')
-        {
-            cout << " COMPUTER WON " << endl;
-        }
-        else if (computer == 'p')
-        {
-            cout << "YOU WON " << endl;
-        }
-        if (computer == 's')
-        {
-            cout << "IT'S A TIE" << endl;
-        }
-        break;
-    }
+    string result[3][3] = {
+        {"TIE", "YOU LOSE", "YOU WIN"},      // rock
+        {"YOU WIN", "TIE", "YOU LOSE"},      // paper
+        {"YOU LOSE", "YOU WIN", "TIE"}       // scissors
+    };
+    
+    int playerIdx = string("rps").find(player); 
+    int computerIdx = string("rps").find(computer); 
+    
+    cout << result[playerIdx][computerIdx] << endl;
 }
 
 int main()
@@ -133,14 +98,14 @@ int main()
     do
     {
         player = getuserchoice();
-        cout << "YOUR CHOICE IS  ";
+        cout << "YOUR CHOICE IS ";
         showchoice(player);
         computer = getcomputerchoice();
-        cout << "COMP CHOOSE ";
+        cout << "COMP CHOOSE IS ";
         showchoice(computer);
         cout << " " << endl;
         choosewinner(player, computer);
-        cout << "\nif you wish to play again type 'yes' else 'no' " << endl;
+        cout << "\nType 'yes' to play again or anything else to exit" << endl;
         cin >> again;
         cout << "\n";
 
